@@ -149,7 +149,7 @@
     <div class="step active" data-step="1">
       <div class="stepno">01 / 03</div>
       <h2>Siz bilan <em>tanishamiz</em></h2>
-      <p class="sub">G'olib bo'lsangiz, shu ma'lumotlar orqali bog'lanamiz.</p>
+      <p class="sub">G'olib bo'lsangiz, shu ma'lumotlar orqali bog'lanamiz. Telegram — ixtiyoriy.</p>
 
       <div class="q" data-req="text">
         <label class="ql" for="ism"><span class="n">1</span>Ism-familiyangiz <span class="req">*</span></label>
@@ -162,9 +162,9 @@
         <div class="err">Raqamni to'liq kiriting: +998 XX XXX XX XX</div>
       </div>
       <div class="q" data-req="tg">
-        <label class="ql" for="telegram"><span class="n">3</span>Telegram username <span class="req">*</span></label>
+        <label class="ql" for="telegram"><span class="n">3</span>Telegram username</label>
         <input type="text" id="telegram" name="telegram" placeholder="@username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="33">
-        <div class="err">Username 5–32 ta lotin harf, raqam yoki _ dan iborat bo'lsin</div>
+        <div class="err">Username 5–32 ta lotin harf, raqam yoki _ dan iborat bo'lsin (yoki bo'sh qoldiring)</div>
       </div>
       <div class="q" data-req="one" data-name="yosh">
         <span class="ql"><span class="n">4</span>Yoshingiz <span class="req">*</span></span>
@@ -337,7 +337,7 @@
     var k=q.dataset.req, ok=true;
     if(k==="text") ok = q.querySelector("input").value.trim().length>=3;
     else if(k==="phone") ok = q.querySelector("input").value.replace(/\D/g,"").length===12;
-    else if(k==="tg") ok = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(q.querySelector("input").value.trim());
+    else if(k==="tg") { var tv=q.querySelector("input").value.trim(); ok = !tv || /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tv); }
     else if(k==="one") ok = !!q.querySelector("input:checked");
     else if(k==="consent") ok = q.querySelector("input").checked;
     q.classList.toggle("bad", !ok); return ok;
@@ -365,7 +365,7 @@
     if(val("website")) { done(); return; } // bot
     var p = new URLSearchParams(location.search);
     var data = {
-      ism:val("ism"), telefon:val("telefon"), telegram:val("telegram"), yosh:val("yosh"), hudud:val("hudud"),
+      ism:val("ism"), telefon:val("telefon"), telegram:val("telegram")||"—", yosh:val("yosh"), hudud:val("hudud"),
       kuzatish:val("kuzatish"), sabab:val("sabab"), muammo:val("muammo"),
       tarif:val("tarif"), bilish:val("bilish"), format:val("format"), ajratib:val("ajratib"),
       yetishmaydi:val("yetishmaydi"), tosiq:val("tosiq"), savol:val("savol"), nps:val("nps"),
